@@ -1,0 +1,34 @@
+<mvc:View
+    controllerName="project1.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Inventory Overview Dashboard">
+
+        <!-- Header Buttons -->
+        <headerContent>
+            <Button text="Stock Monitoring" press="onStockMonitoring"/>
+            <Button text="Vendor Profit/Loss" press="onVendorPL"/>
+        </headerContent>
+
+        <content>
+
+            <!-- Add & Delete Buttons -->
+            <HBox class="sapUiSmallMargin">
+                <Button text="Add Product" type="Emphasized" press="onAddProduct"/>
+                <Button text="Delete Product" type="Negative" press="onDeleteProduct" class="sapUiTinyMarginBegin"/>
+            </HBox>
+
+            <!-- Product List -->
+            <List items="{/Products}" itemPress="onItemPress">
+
+    <StandardListItem
+        title="{ProductName}"
+        description="ID: {ProductID} | Qty: {Quantity} | Price: {Price}"
+        type="Navigation"/>
+
+</List>
+
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,178 @@
+<mvc:View
+ xmlns:mvc="sap.ui.core.mvc"
+ xmlns="sap.m"
+ xmlns:viz="sap.viz.ui5.controls"
+ xmlns:viz.data="sap.viz.ui5.data"
+ xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+ controllerName="project1.controller.VendorReport">
+
+<Page
+ title="Vendor Profit &amp; Loss Report"
+ showNavButton="true"
+ navButtonPress="onBack">
+
+<VBox>
+
+<!-- Column Chart -->
+
+<viz:VizFrame
+ id="profitChart"
+ vizType="column"
+ width="100%"
+ height="400px">
+
+<viz:dataset>
+
+<viz.data:FlattenedDataset data="{/VendorReport}">
+
+<viz.data:dimensions>
+
+<viz.data:DimensionDefinition
+ name="Vendor"
+ value="{Vendor}"/>
+
+</viz.data:dimensions>
+
+<viz.data:measures>
+
+<viz.data:MeasureDefinition
+ name="Profit"
+ value="{Profit}"/>
+
+</viz.data:measures>
+
+</viz.data:FlattenedDataset>
+
+</viz:dataset>
+
+<viz:feeds>
+
+<viz.feeds:FeedItem
+ uid="valueAxis"
+ type="Measure"
+ values="Profit"/>
+
+<viz.feeds:FeedItem
+ uid="categoryAxis"
+ type="Dimension"
+ values="Vendor"/>
+
+</viz:feeds>
+
+</viz:VizFrame>
+
+<!-- Donut Chart -->
+
+<viz:VizFrame
+ id="donutChart"
+ vizType="donut"
+ width="100%"
+ height="400px">
+
+<viz:dataset>
+
+<viz.data:FlattenedDataset data="{/VendorReport}">
+
+<viz.data:dimensions>
+
+<viz.data:DimensionDefinition
+ name="Vendor"
+ value="{Vendor}"/>
+
+</viz.data:dimensions>
+
+<viz.data:measures>
+
+<viz.data:MeasureDefinition
+ name="Profit"
+ value="{Profit}"/>
+
+</viz.data:measures>
+
+</viz.data:FlattenedDataset>
+
+</viz:dataset>
+
+<viz:feeds>
+
+<viz.feeds:FeedItem
+ uid="size"
+ type="Measure"
+ values="Profit"/>
+
+<viz.feeds:FeedItem
+ uid="color"
+ type="Dimension"
+ values="Vendor"/>
+
+</viz:feeds>
+
+</viz:VizFrame>
+
+<!-- Product List Section -->
+<Panel headerText="Product Details by Vendor" expandable="true" expanded="true" class="sapUiMediumMargin">
+
+<List items="{/Products}" itemPress="onProductPress">
+
+<StandardListItem
+ title="{ProductName}"
+ description="ID: {ProductID} | Qty: {Quantity} | Price: {Price} | Vendor: {VendorName}"
+ type="Navigation"/>
+
+</List>
+
+</Panel>
+
+<!-- Table -->
+
+<Table items="{/VendorReport}">
+
+<columns>
+
+<Column>
+<Text text="Vendor"/>
+</Column>
+
+<Column>
+<Text text="Total Products"/>
+</Column>
+
+<Column>
+<Text text="Total Cost"/>
+</Column>
+
+<Column>
+<Text text="Selling Value"/>
+</Column>
+
+<Column>
+<Text text="Profit/Loss"/>
+</Column>
+
+</columns>
+
+<items>
+
+<ColumnListItem>
+
+<cells>
+
+<Text text="{Vendor}"/>
+<Text text="{Products}"/>
+<Text text="{Cost}"/>
+<Text text="{Revenue}"/>
+<Text text="{Profit}"/>
+
+</cells>
+
+</ColumnListItem>
+
+</items>
+
+</Table>
+
+</VBox>
+
+</Page>
+
+</mvc:View>

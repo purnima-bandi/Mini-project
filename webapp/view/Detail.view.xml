@@ -1,0 +1,104 @@
+<mvc:View
+ xmlns:mvc="sap.ui.core.mvc"
+ xmlns="sap.m"
+ controllerName="project1.controller.Detail">
+
+<Page
+ title="Item Overview"
+ showNavButton="true"
+ navButtonPress=".onBack">
+
+ <content>
+
+  <!-- Product Header Section -->
+  <ObjectHeader
+   title="{ProductName}"
+   number="{Price}"
+   numberUnit="INR"
+   class="sapUiMediumMargin">
+
+   <attributes>
+    <ObjectAttribute
+     text="Product ID: {ProductID}" />
+    <ObjectAttribute
+     text="Vendor: {VendorName}" />
+   </attributes>
+
+   <statuses>
+    <ObjectStatus
+     text="Stock Level: {Quantity}"
+     state="Information" />
+   </statuses>
+
+  </ObjectHeader>
+
+  <VBox class="sapUiMediumMargin">
+
+   <!-- Basic Information Section -->
+   <Panel headerText="Basic Information" expandable="true" expanded="true" class="sapUiMediumMargin">
+    <VBox class="sapUiSmallMargin">
+     <HBox class="sapUiTinyMargin">
+      <Label text="Product ID:" class="sapUiBold" width="30%"/>
+      <Text text="{ProductID}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Product Name:" class="sapUiBold" width="30%"/>
+      <Text text="{ProductName}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Vendor ID:" class="sapUiBold" width="30%"/>
+      <Text text="{VendorID}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Vendor Name:" class="sapUiBold" width="30%"/>
+      <Text text="{VendorName}" width="70%"/>
+     </HBox>
+    </VBox>
+   </Panel>
+
+   <!-- Inventory Information Section -->
+   <Panel headerText="Inventory Information" expandable="true" expanded="true" class="sapUiMediumMargin">
+    <VBox class="sapUiSmallMargin">
+     <HBox class="sapUiTinyMargin">
+      <Label text="Quantity in Stock:" class="sapUiBold" width="30%"/>
+      <Text text="{Quantity}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Location:" class="sapUiBold" width="30%"/>
+      <Text text="{Location}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Purchase Date:" class="sapUiBold" width="30%"/>
+      <Text text="{PurchaseDate}" width="70%"/>
+     </HBox>
+    </VBox>
+   </Panel>
+
+   <!-- Pricing Information Section -->
+   <Panel headerText="Pricing Information" expandable="true" expanded="true" class="sapUiMediumMargin">
+    <VBox class="sapUiSmallMargin">
+     <HBox class="sapUiTinyMargin">
+      <Label text="Cost Price (INR):" class="sapUiBold" width="30%"/>
+      <Text text="{Price}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Selling Price (INR):" class="sapUiBold" width="30%"/>
+      <Text text="{SellingPrice}" width="70%"/>
+     </HBox>
+     <HBox class="sapUiTinyMargin">
+      <Label text="Profit Per Unit (INR):" class="sapUiBold" width="30%"/>
+      <Text text="{
+       path: 'Price',
+       formatter: '.calculateProfit'
+      }" width="70%"/>
+     </HBox>
+    </VBox>
+   </Panel>
+
+  </VBox>
+
+ </content>
+
+</Page>
+
+</mvc:View>

@@ -1,0 +1,152 @@
+{
+  "_version": "1.81.0",
+
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "Inventory Management",
+    "description": "Inventory and Vendor Profit Loss Dashboard",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+
+    "rootView": {
+      "viewName": "project1.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+
+    "dependencies": {
+
+      "minUI5Version": "1.145.0",
+
+      "libs": {
+
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.viz": {}
+
+      }
+    },
+
+    "models": {
+
+      "i18n": {
+
+        "type": "sap.ui.model.resource.ResourceModel",
+
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+
+      "": {
+
+        "type": "sap.ui.model.json.JSONModel",
+
+        "uri": "model/data.json"
+
+      }
+    },
+
+    "routing": {
+
+      "config": {
+
+        "routerClass": "sap.m.routing.Router",
+
+        "viewType": "XML",
+
+        "viewPath": "project1.view",
+
+        "controlId": "app",
+
+        "controlAggregation": "pages",
+
+        "transition": "slide",
+
+        "async": true
+
+      },
+
+      "routes": [
+
+        {
+          "name": "main",
+          "pattern": "",
+          "target": "main"
+        },
+
+        {
+  "name": "detail",
+  "pattern": "detail/{index}",
+  "target": "detail"
+},
+
+        {
+          "name": "VendorReport",
+          "pattern": "VendorReport",
+          "target": "VendorReport"
+        }
+
+      ],
+
+      "targets": {
+
+        "main": {
+
+          "id": "Main",
+
+          "name": "Main",
+
+          "viewName": "Main",
+
+          "viewLevel": 1
+
+        },
+
+        "detail": {
+
+          "id": "Detail",
+
+          "name": "Detail",
+
+          "viewName": "Detail",
+
+          "viewLevel": 2
+
+        },
+
+        "VendorReport": {
+
+          "id": "VendorReport",
+
+          "name": "VendorReport",
+
+          "viewName": "VendorReport",
+
+          "viewLevel": 2
+
+        }
+
+      }
+
+    }
+
+  }
+}
